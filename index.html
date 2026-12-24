@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap">
     <link rel="stylesheet" href="css/style.css">
     <script src="js/theme.js"></script>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
 </head>
 <body>
     <header class="top">
@@ -58,7 +59,8 @@
                         <a class="btn alt2" href="https://www.youtube.com/@FSGamesDevJourney" target="_blank" rel="noopener">Watch the dev journey</a>
                     </div>
                 </div>
-                <div class="latest-art reveal" style="--art:url('images/project-bucher.jpg')" role="img" aria-label="Project Bucher artwork"></div>
+                <div class="latest-art reveal">
+                    <model-viewer src="models/bucher.glb" alt="3D model for Project Bucher" auto-rotate camera-orbit="0deg 75deg 85%" rotation-per-second="25deg" camera-controls disable-zoom touch-action="pan-y" interaction-prompt="none" shadow-intensity="1" loading="lazy"></model-viewer>                </div>
             </div>
         </section>
     </main>

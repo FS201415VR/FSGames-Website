@@ -929,3 +929,18 @@ dialog {
         animation: none
     }
 }
+
+/* 3D model in the latest game section */
+.latest-art:has(model-viewer) {
+    background: none;
+    border: 0
+}
+
+.latest-art model-viewer {
+    display: block;
+    width: 140%;
+    height: 140%;
+    background: transparent;
+    --poster-color: transparent;
+    --progress-bar-color: var(--ink)
+}
