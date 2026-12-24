@@ -99,6 +99,32 @@ if (gridWeb && gridDl && modal && typeof GAMES !== "undefined") {
         if (g) openGame(g);
         else if (modal.open) { frame.innerHTML = ""; modal.close(); }
     }
+
+    /* phone notice */
+(function () {
+    if (!window.matchMedia) return;
+    if (!window.matchMedia("(max-width: 820px) and (pointer: coarse)").matches) return;
+    try { if (sessionStorage.getItem("fs-phone-ok")) return; } catch (e) { }
+
+    var box = document.createElement("div");
+    box.className = "phone-note";
+    box.setAttribute("role", "alert");
+
+    var p = document.createElement("p");
+    p.textContent = "This site is designed for PC. Please open it on a computer, or switch your browser to Desktop site.";
+
+    var b = document.createElement("button");
+    b.type = "button";
+    b.textContent = "OK";
+    b.onclick = function () {
+        box.remove();
+        try { sessionStorage.setItem("fs-phone-ok", "1"); } catch (e) { }
+    };
+
+    box.appendChild(p);
+    box.appendChild(b);
+    document.body.insertBefore(box, document.body.firstChild);
+})();
     window.addEventListener("hashchange", route);
     route();
 }
