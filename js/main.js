@@ -99,8 +99,11 @@ if (gridWeb && gridDl && modal && typeof GAMES !== "undefined") {
         if (g) openGame(g);
         else if (modal.open) { frame.innerHTML = ""; modal.close(); }
     }
+    window.addEventListener("hashchange", route);
+    route();
+}
 
-    /* phone notice */
+/* phone notice */
 (function () {
     if (!window.matchMedia) return;
     if (!window.matchMedia("(max-width: 820px) and (pointer: coarse)").matches) return;
@@ -125,6 +128,3 @@ if (gridWeb && gridDl && modal && typeof GAMES !== "undefined") {
     box.appendChild(b);
     document.body.insertBefore(box, document.body.firstChild);
 })();
-    window.addEventListener("hashchange", route);
-    route();
-}
